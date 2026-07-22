@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeMind AI — Your Mental Health Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:    #faf9f6;
+      --white:    #ffffff;
+      --ink:      #111111;
+      --ink-soft: #333333;
+      --muted:    #888888;
+      --gold:     #f5c842;
+      --coral:    #e8714a;
+      --navy:     #1c2d4f;
+      --lavender: #9b8ec4;
+      --rose:     #e8a598;
+      --border:   #e8e8e8;
+      --serif:    'Playfair Display', Georgia, serif;
+      --sans:     'Inter', system-ui, sans-serif;
+      --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 99px; }
+
+    /* ═══════════════════════════════════════
+       KEYFRAMES
+    ═══════════════════════════════════════ */
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:none; }
+    }
+    @keyframes spinPulse {
+      0%,100% { transform:scale(1) rotate(0deg); }
+      50%      { transform:scale(1.07) rotate(180deg); }
+    }
+    @keyframes waveBar {
+      0%,100% { transform: scaleY(0.4); }
+      50%      { transform: scaleY(1); }
+    }
+    @keyframes breathe {
+      0%,100% { transform:scale(1); }
+      50%      { transform:scale(1.5); }
+    }
+
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(250,249,246,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 48px; height: 68px; gap: 40px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px;
+      font-family: var(--serif); font-size: 22px; font-weight: 700;
+      color: var(--ink); text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--ink); display: flex; align-items: center; justify-content: center;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 34px;
+      flex: 1; justify-content: center;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--ink-soft);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a.active { border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--ink); border-radius: 99px;
+      padding: 10px 22px; font-size: 13px; font-weight: 700;
+      color: var(--ink); text-decoration: none;
+      transition: all .22s var(--ease); flex-shrink: 0;
+    }
+    .nav-cta:hover { background: var(--ink); color: #fff; }
+
+    /* ═══════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: calc(100vh - 68px);
+      display: grid;
+      grid-template-columns: 200px 1fr 240px;
+      grid-template-rows: auto 1fr;
+      padding: 0 48px 60px;
+      gap: 0;
+    }
+
+    /* ── LEFT COLUMN ── */
+    .hero-left {
+      grid-column: 1; grid-row: 1 / 3;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding-top: 40px; padding-bottom: 20px;
+    }
+    /* Circular badge */
+    .badge-circle {
+      position: relative; width: 110px; height: 110px;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .badge-circle svg.ring {
+      position: absolute; inset: 0;
+      animation: rotateSlow 14s linear infinite;
+    }
+    .badge-circle-inner {
+      position: absolute; inset: 14px;
+      background: var(--ink); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Tagline left */
+    .hero-tagline {
+      font-family: var(--sans); font-size: 17px; font-weight: 400;
+      line-height: 1.5; color: var(--ink);
+    }
+    .hero-tagline strong { font-weight: 800; }
+    .hero-tagline a {
+      display: block; margin-top: 12px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--ink);
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+    /* Audio player */
+    .audio-player {
+      display: flex; align-items: center; gap: 12px; margin-top: 24px;
+    }
+    .play-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--ink); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform .2s;
+    }
+    .play-btn:hover { transform: scale(1.1); }
+    .wave-bars { display: flex; align-items: center; gap: 3px; height: 30px; }
+    .wave-bars span {
+      display: block; width: 3px; background: var(--ink);
+      border-radius: 99px; transform-origin: bottom;
+    }
+    .wave-bars span:nth-child(1)  { height: 60%; animation: waveBar 1.1s .0s ease-in-out infinite; }
+    .wave-bars span:nth-child(2)  { height: 90%; animation: waveBar 1.1s .1s ease-in-out infinite; }
+    .wave-bars span:nth-child(3)  { height:100%; animation: waveBar 1.1s .2s ease-in-out infinite; }
+    .wave-bars span:nth-child(4)  { height: 75%; animation: waveBar 1.1s .3s ease-in-out infinite; }
+    .wave-bars span:nth-child(5)  { height: 85%; animation: waveBar 1.1s .4s ease-in-out infinite; }
+    .wave-bars span:nth-child(6)  { height: 50%; animation: waveBar 1.1s .5s ease-in-out infinite; background:#ccc; }
+    .wave-bars span:nth-child(7)  { height: 65%; animation: waveBar 1.1s .6s ease-in-out infinite; background:#ccc; }
+    .wave-bars span:nth-child(8)  { height: 40%; animation: waveBar 1.1s .7s ease-in-out infinite; background:#ccc; }
+    .wave-bars span:nth-child(9)  { height: 55%; animation: waveBar 1.1s .8s ease-in-out infinite; background:#ccc; }
+    .wave-bars span:nth-child(10) { height: 30%; animation: waveBar 1.1s .9s ease-in-out infinite; background:#ccc; }
+
+    /* ── CENTER COLUMN ── */
+    .hero-center {
+      grid-column: 2; grid-row: 1 / 3;
+      display: flex; flex-direction: column;
+      align-items: center; padding: 30px 24px 0;
+      position: relative;
+    }
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 900; line-height: 1.0;
+      letter-spacing: -1px;
+      text-align: center; color: var(--ink);
+      margin-bottom: 32px; z-index: 2; position: relative;
+    }
+    .hero-headline .gold-star {
+      display: inline-block; color: var(--gold);
+      font-family: var(--sans); font-size: 0.55em;
+      vertical-align: super; animation: floatY 3s ease-in-out infinite;
+    }
+    /* Circular spinning badge in hero center */
+    .spin-badge {
+      position: absolute; left: 60px; top: 120px; z-index: 3;
+      width: 110px; height: 110px;
+    }
+    .spin-badge svg.spin-ring { animation: rotateSlow 10s linear infinite; }
+    .spin-badge-inner {
+      position: absolute; inset: 16px;
+      background: var(--ink); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Hero illustration area */
+    .hero-illo {
+      position: relative; width: 100%; max-width: 520px;
+      flex: 1; display: flex; align-items: flex-end; justify-content: center;
+    }
+    /* SVG head silhouette + meditating figure */
+    .head-svg { width: 100%; max-width: 480px; animation: floatY 6s ease-in-out infinite; }
+
+    /* ── RIGHT COLUMN ── */
+    .hero-right {
+      grid-column: 3; grid-row: 1 / 3;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding-top: 40px; padding-bottom: 20px;
+      align-items: flex-start;
+    }
+    /* Brain badge */
+    .brain-badge {
+      position: relative; width: 90px; height: 90px; align-self: flex-end;
+    }
+    .brain-inner {
+      position: absolute; inset: 0;
+      display: flex; overflow: hidden; border-radius: 50%;
+    }
+    .brain-left  { width: 60%; background: #f0eef8; display: flex; align-items: center; justify-content: center; }
+    .brain-right { width: 40%; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+    .brain-caption {
+      font-size: 14px; line-height: 1.5; color: var(--ink);
+      text-align: right; margin-top: 8px;
+    }
+    .brain-caption strong { font-weight: 800; }
+    /* Grief definition */
+    .grief-block { margin-top: auto; }
+    .grief-word {
+      font-family: var(--serif); font-size: 40px; font-weight: 700;
+      color: var(--ink); letter-spacing: -1px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .grief-phonetic { font-family: var(--sans); font-size: 16px; font-weight: 400; color: var(--muted); }
+    .grief-def {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+      margin-top: 6px; max-width: 200px; text-align: right;
+    }
+
+    /* ═══════════════════════════════════════
+       MARQUEE / TICKER
+    ═══════════════════════════════════════ */
+    .ticker-wrap {
+      overflow: hidden; background: var(--ink);
+      padding: 13px 0; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex; gap: 48px;
+      animation: rotateSlow 0s linear; /* overridden below */
+      animation: ticker-scroll 28s linear infinite;
+    }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 13px; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; color: #fff;
+    }
+    .ticker-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink:0; }
+
+    /* ═══════════════════════════════════════
+       SERVICES SECTION
+    ═══════════════════════════════════════ */
+    .services {
+      padding: 80px 48px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    .services-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+    }
+    .services-heading {
+      font-family: var(--serif); font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900; line-height: 1.1; color: var(--ink);
+    }
+    .services-heading em { font-style: italic; color: var(--coral); }
+    .services-body { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 20px; }
+    .services-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .svc-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 22px;
+      transition: all .22s var(--ease); cursor: default;
+    }
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); border-color: var(--ink); }
+    .svc-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--cream); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .svc-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .svc-desc  { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    /* ═══════════════════════════════════════
+       CHAT SECTION — PRIMARY FOCUS
+    ═══════════════════════════════════════ */
+    .chat-section {
+      padding: 0 48px 80px;
+    }
+    .chat-section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 8px; text-align: center;
+    }
+    .chat-section-heading {
+      font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900; text-align: center; color: var(--ink);
+      margin-bottom: 32px;
+    }
+    .chat-section-heading em { font-style: italic; color: var(--coral); }
+
+    /* Chat shell */
+    .chat-shell {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 8px 8px 0 var(--ink);
+      max-width: 1100px; margin: 0 auto;
+    }
+    /* Chat topbar */
+    .chat-topbar {
+      background: var(--ink);
+      padding: 14px 22px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ct-dot { width:10px; height:10px; border-radius:50%; }
+    .ct-dots { display:flex; gap:6px; }
+    .ct-title {
+      flex:1; text-align:center;
+      font-size: 13px; font-weight: 600; color: #fff; letter-spacing:.5px;
+    }
+    .ct-badges { display:flex; gap:6px; }
+    .ct-badge {
+      font-size: 10px; font-weight: 600; border-radius: 99px;
+      padding: 3px 10px; letter-spacing:.3px;
+      background: rgba(255,255,255,.12); color: #fff;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    /* Quick prompts */
+    .quick-prompts {
+      display: flex; gap: 10px; padding: 14px 22px 0;
+      flex-wrap: wrap;
+    }
+    .qp-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--border); border-radius: 99px;
+      padding: 7px 14px; font-size: 12px; font-weight: 600;
+      color: var(--ink-soft); background: var(--cream);
+      cursor: pointer; transition: all .2s var(--ease);
+    }
+    .qp-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* IBM Orchestrate mount */
+    #wxo-chat-root {
+      width: 100%;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    #wxo-chat-root iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: none; flex: 1;
+    }
+    .chat-loading {
+      min-height: 560px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      color: var(--muted); font-size: 14px;
+    }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid var(--border); border-top-color: var(--ink);
+      animation: rotateSlow 0s; animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .chat-error {
+      display: none; min-height: 560px; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; padding: 32px; text-align: center;
+    }
+    .chat-error.show { display: flex; }
+    .chat-error h3 { font-family: var(--serif); font-size: 22px; }
+    .chat-error p  { font-size: 13px; color: var(--muted); max-width: 380px; line-height: 1.7; }
+    .chat-error code { background: var(--cream); border:1px solid var(--border); border-radius:4px; padding:2px 6px; font-size:12px; }
+
+    /* ═══════════════════════════════════════
+       WELLNESS TOOLS STRIP
+    ═══════════════════════════════════════ */
+    .tools-strip {
+      padding: 0 48px 80px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .tool-card {
+      background: var(--white); border: 2px solid var(--ink);
+      border-radius: 20px; padding: 28px 24px;
+      transition: all .22s var(--ease);
+      box-shadow: 4px 4px 0 transparent;
+    }
+    .tool-card:hover { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+    .tool-card-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    }
+    .tool-card-title {
+      font-family: var(--serif); font-size: 24px; font-weight: 700;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .tool-card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* Mood tracker */
+    .mood-row { display: flex; gap: 8px; margin-top: 14px; }
+    .mood-btn {
+      flex: 1; border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--cream); padding: 8px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 18px; cursor: pointer; transition: all .2s;
+    }
+    .mood-btn span { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .mood-btn:hover, .mood-btn.on { background: var(--ink); border-color: var(--ink); }
+    .mood-btn.on span { color: #fff; }
+
+    /* Breathe */
+    .breathe-center { text-align: center; padding: 10px 0; }
+    .breathe-ball {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ink); margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s;
+      box-shadow: 0 0 0 0 rgba(17,17,17,.25);
+    }
+    .breathe-ball.go { animation: breathe 4s ease-in-out infinite; }
+    .breathe-lbl { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .breathe-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .breathe-toggle {
+      margin-top: 12px; padding: 9px 24px;
+      background: var(--ink); color: #fff; border: none;
+      border-radius: 99px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all .2s; letter-spacing:.3px;
+      box-shadow: 3px 3px 0 rgba(17,17,17,.15);
+    }
+    .breathe-toggle:hover { box-shadow: none; transform: translate(2px,2px); }
+
+    /* Journal */
+    .journal-area {
+      width: 100%; min-height: 100px; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; font-family: var(--sans);
+      font-size: 13px; color: var(--ink); background: var(--cream);
+      resize: none; outline: none; line-height: 1.65; margin-top: 14px;
+      transition: border .2s;
+    }
+    .journal-area::placeholder { color: #bbb; }
+    .journal-area:focus { border-color: var(--ink); background: #fff; }
+    .journal-save {
+      margin-top: 10px; width: 100%; padding: 10px;
+      background: var(--ink); color: #fff; border: none;
+      border-radius: 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; letter-spacing:.3px;
+      box-shadow: 3px 3px 0 rgba(17,17,17,.15);
+      transition: all .2s;
+    }
+    .journal-save:hover { box-shadow: none; transform: translate(2px,2px); }
+
+    /* ═══════════════════════════════════════
+       HELPLINES
+    ═══════════════════════════════════════ */
+    .helplines {
+      padding: 0 48px 80px;
+    }
+    .hl-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+    .hl-title {
+      font-family: var(--serif); font-size: clamp(28px, 3vw, 40px);
+      font-weight: 900; color: var(--ink);
+    }
+    .hl-title em { font-style: italic; color: var(--coral); }
+    .hl-subtitle { font-size: 13px; color: var(--muted); }
+    .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hl-card {
+      border: 2px solid var(--ink); border-radius: 18px;
+      padding: 20px; background: var(--white);
+      transition: all .22s var(--ease);
+      box-shadow: 4px 4px 0 transparent;
+    }
+    .hl-card:hover { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px,-2px); }
+    .hl-country { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .hl-name    { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .hl-num     { font-family: var(--serif); font-size: 22px; font-weight: 900; color: var(--ink); }
+
+    /* ═══════════════════════════════════════
+       DISCLAIMER BANNER
+    ═══════════════════════════════════════ */
+    .disc-banner {
+      margin: 0 48px 80px;
+      background: #fef9ec;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .disc-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .disc-text { font-size: 13px; color: #7a5900; line-height: 1.65; }
+    .disc-text strong { color: #5a3f00; font-weight: 800; }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      border-top: 2px solid var(--ink);
+      padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 18px; font-weight: 900;
+      color: var(--ink); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-made { font-size: 11px; color: #bbb; }
+
+    /* ═══════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════ */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: var(--ink); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      opacity: 0; transform: translateY(60px);
+      transition: all .34s cubic-bezier(.34,1.56,.64,1);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 160px 1fr 200px; }
+      .hl-grid { grid-template-columns: repeat(2,1fr); }
+      .tools-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; gap: 16px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 20px; min-height: auto; }
+      .hero-left, .hero-right { display: none; }
+      .hero-center { padding: 0; }
+      .spin-badge { display: none; }
+      .services { grid-template-columns: 1fr; padding: 40px 20px; }
+      .services-cards { grid-template-columns: 1fr; }
+      .chat-section, .tools-strip, .helplines { padding-left: 20px; padding-right: 20px; }
+      .tools-strip { grid-template-columns: 1fr; }
+      .hl-grid { grid-template-columns: 1fr; }
+      .disc-banner { margin-left: 20px; margin-right: 20px; }
+      .footer { padding: 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon" aria-hidden="true">
+      <!-- Half-moon / yin-yang style icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2a10 10 0 010 20A10 10 0 0112 2z" fill="#fff" opacity=".15"/>
+        <path d="M12 2a10 10 0 000 20V2z" fill="#fff"/>
+        <circle cx="12" cy="7" r="2" fill="#111"/>
+        <circle cx="12" cy="17" r="2" fill="#fff"/>
+      </svg>
+    </div>
+    SafeMind
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Work With Us</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#" class="active">Contact Us</a></li>
+  </ul>
+
+  <a class="nav-cta" href="tel:988" aria-label="Crisis line 988">
+    Get Help Now &rarr;
+  </a>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero" aria-label="Hero section">
+
+  <!-- Left -->
+  <div class="hero-left">
+    <!-- Chat with consultant circular badge -->
+    <div class="badge-circle" onclick="document.querySelector('.chat-section').scrollIntoView({behavior:'smooth'})" title="Chat with AI Consultant">
+      <svg class="ring" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="55" cy="55" r="50" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text font-size="9.5" font-family="Inter,sans-serif" font-weight="700" letter-spacing="4" fill="#111" text-anchor="middle">
+          <textPath href="#circ-path" startOffset="0%">CHAT WITH AI CONSULTANT · CHAT WITH AI CONSULTANT · </textPath>
+        </text>
+        <defs>
+          <path id="circ-path" d="M55,10 a45,45 0 1,1 -0.01,0"/>
+        </defs>
+      </svg>
+      <div class="badge-circle-inner">
+        <!-- 4-pointed star in coral -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2 L20.5 15.5 L34 18 L20.5 20.5 L18 34 L15.5 20.5 L2 18 L15.5 15.5 Z" fill="#e8714a"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Tagline + learn more -->
+    <div>
+      <p class="hero-tagline">
+        You <strong>don't</strong> have<br/>to <strong>struggle</strong> in silence!
+      </p>
+      <a href="#chat" onclick="document.querySelector('.chat-section').scrollIntoView({behavior:'smooth'}); return false;">Learn More</a>
+    </div>
+
+    <!-- Audio wave player -->
+    <div class="audio-player" aria-label="Audio player">
+      <button class="play-btn" id="playBtn" onclick="togglePlay()" aria-label="Play audio">
+        <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="white">
+          <polygon points="5,3 19,12 5,21"/>
+        </svg>
+      </button>
+      <div class="wave-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center -->
+  <div class="hero-center">
+    <h1 class="hero-headline">
+      Your Mental<span class="gold-star">✦</span><br/>Health Matter
+    </h1>
+
+    <!-- "We got you" spinning badge -->
+    <div class="spin-badge" aria-hidden="true">
+      <svg class="spin-ring" viewBox="0 0 110 110" fill="none" width="110" height="110">
+        <circle cx="55" cy="55" r="50" fill="#111" />
+        <text font-size="10" font-family="Inter,sans-serif" font-weight="700" letter-spacing="5" fill="#fff" text-anchor="middle">
+          <textPath href="#spin-path" startOffset="0%">WE GOT YOU · I WE GOT YOU · WE GOT YOU · </textPath>
+        </text>
+        <defs>
+          <path id="spin-path" d="M55,10 a45,45 0 1,1 -0.01,0"/>
+        </defs>
+      </svg>
+      <div class="spin-badge-inner">
+        <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2 L20.5 15.5 L34 18 L20.5 20.5 L18 34 L15.5 20.5 L2 18 L15.5 15.5 Z" fill="#e8714a"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Hero illustration: head silhouette with meditating figure -->
+    <div class="hero-illo" aria-label="Meditating figure inside a mind silhouette">
+      <svg class="head-svg" viewBox="0 0 480 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Head/brain silhouette -->
+        <path d="
+          M240 60
+          C150 60 80 130 75 220
+          C70 290 100 340 120 370
+          C130 385 130 400 128 420
+          C124 450 118 480 120 500
+          C122 520 140 530 160 530
+          L220 530 L220 560 L260 560 L260 530
+          L320 530 C340 530 358 520 360 500
+          C362 480 356 450 352 420
+          C350 400 350 385 360 370
+          C380 340 410 290 405 220
+          C400 130 330 60 240 60 Z
+        " fill="#1c2d4f"/>
+
+        <!-- Stars / cosmos inside -->
+        <circle cx="155" cy="200" r="3" fill="#f5c842" opacity=".9"/>
+        <circle cx="300" cy="160" r="4" fill="#f5c842" opacity=".8"/>
+        <circle cx="340" cy="260" r="3" fill="#f5c842" opacity=".7"/>
+        <circle cx="170" cy="320" r="2.5" fill="#f5c842" opacity=".85"/>
+        <circle cx="260" cy="140" r="2" fill="#fff" opacity=".6"/>
+        <circle cx="190" cy="260" r="2" fill="#fff" opacity=".5"/>
+        <circle cx="320" cy="320" r="2.5" fill="#f5c842" opacity=".9"/>
+        <circle cx="220" cy="400" r="3" fill="#f5c842" opacity=".6"/>
+        <circle cx="310" cy="400" r="2" fill="#fff" opacity=".5"/>
+
+        <!-- Stars (4-pointed) -->
+        <text x="140" y="155" font-size="12" fill="#f5c842" opacity=".9">✦</text>
+        <text x="330" y="370" font-size="10" fill="#f5c842" opacity=".8">✦</text>
+        <text x="200" y="470" font-size="8"  fill="#f5c842" opacity=".7">✦</text>
+
+        <!-- Cosmic swirl -->
+        <ellipse cx="230" cy="360" rx="55" ry="18" stroke="#6b8fc9" stroke-width="2.5" fill="none" opacity=".6"/>
+        <ellipse cx="230" cy="360" rx="38" ry="12" stroke="#6b8fc9" stroke-width="1.5" fill="none" opacity=".4"/>
+
+        <!-- Planet 1 (orange) -->
+        <circle cx="310" cy="280" r="30" fill="#c4674a" opacity=".85"/>
+        <ellipse cx="310" cy="280" rx="30" ry="8" stroke="#d4896a" stroke-width="2" fill="none" opacity=".5"/>
+
+        <!-- Planet 2 (purple) -->
+        <circle cx="175" cy="370" r="22" fill="#5c4d8a" opacity=".8"/>
+
+        <!-- Foliage/leaves (sand colour) -->
+        <path d="M350 180 Q380 140 410 170 Q390 200 360 195 Z" fill="#d4c4a0" opacity=".5"/>
+        <path d="M360 200 Q395 165 420 200 Q400 230 368 220 Z" fill="#d4c4a0" opacity=".4"/>
+        <path d="M100 180 Q70 140 45 170 Q65 200 95 195 Z"  fill="#d4c4a0" opacity=".4"/>
+
+        <!-- Meditating figure (simplified) -->
+        <!-- Body -->
+        <ellipse cx="235" cy="390" rx="32" ry="14" fill="#e8a598" opacity=".9"/>
+        <!-- Torso -->
+        <path d="M215 370 Q235 350 255 370 L260 390 Q235 400 210 390 Z" fill="#f0c8a0"/>
+        <!-- Arms in prayer -->
+        <path d="M215 370 Q205 360 200 350" stroke="#f0c8a0" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M255 370 Q265 360 270 350" stroke="#f0c8a0" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M200 350 Q235 335 270 350" stroke="#f0c8a0" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- Head -->
+        <circle cx="235" cy="330" r="22" fill="#e8b896"/>
+        <!-- Hair -->
+        <path d="M213 322 Q220 285 235 290 Q255 282 258 318" fill="#d4834a"/>
+        <path d="M215 310 Q210 290 225 278 Q240 265 260 278 Q275 290 258 318" fill="#c4733a"/>
+        <!-- Face -->
+        <circle cx="228" cy="333" r="2.5" fill="#8b5e3c"/>
+        <circle cx="242" cy="333" r="2.5" fill="#8b5e3c"/>
+        <path d="M228 343 Q235 348 242 343" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Legs crossed -->
+        <path d="M210 390 Q200 420 185 430 Q210 440 235 435 Q260 440 285 430 Q270 420 260 390" fill="#e8a060"/>
+        <!-- Shoes -->
+        <ellipse cx="183" cy="434" rx="14" ry="8" fill="#4a6ab8"/>
+        <ellipse cx="287" cy="434" rx="14" ry="8" fill="#4a6ab8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="hero-right">
+    <!-- Brain badge -->
+    <div>
+      <div class="brain-badge">
+        <div class="brain-inner">
+          <div class="brain-left">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9b8ec4" stroke-width="1.8" stroke-linecap="round">
+              <path d="M9.5 2a2.5 2.5 0 010 5H9a3 3 0 000 6h.5a2.5 2.5 0 010 5H8a4 4 0 01-4-4v-1a3 3 0 010-6V6a4 4 0 014-4h1.5z"/>
+            </svg>
+          </div>
+          <div class="brain-right">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4c4e0" stroke-width="1.8" stroke-linecap="round">
+              <path d="M14.5 2a2.5 2.5 0 000 5H15a3 3 0 010 6h-.5a2.5 2.5 0 000 5H16a4 4 0 004-4v-1a3 3 0 000-6V6a4 4 0 00-4-4h-1.5z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="brain-caption">
+        There's <strong>hope</strong> when<br/>
+        your <strong>brain</strong> tell's<br/>
+        you there isn't
+      </p>
+    </div>
+
+    <!-- Grief definition block -->
+    <div class="grief-block">
+      <div class="grief-word">
+        Grief <span class="grief-phonetic">/ griːf /</span>
+      </div>
+      <p class="grief-def">
+        Each day we learn of the griefs and tribulations which affect our constituents or ourselves.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     TICKER
+══════════════════════════════════════ -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <!-- Doubled for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span> Mental Health Matters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> You Are Not Alone</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> IBM Granite · watsonx.ai</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> RAG-Powered Support</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Hope Always Exists</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Talk To SafeMind AI</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Suicide Prevention Helpline: 988</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Mental Health Matters</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> You Are Not Alone</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> IBM Granite · watsonx.ai</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> RAG-Powered Support</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Hope Always Exists</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Talk To SafeMind AI</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Suicide Prevention Helpline: 988</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SERVICES
+══════════════════════════════════════ -->
+<section class="services" aria-label="Services">
+  <div>
+    <p class="services-label">What We Offer</p>
+    <h2 class="services-heading">
+      Support that <em>actually</em><br/>feels human.
+    </h2>
+    <p class="services-body">
+      SafeMind AI combines IBM Granite LLMs, Retrieval-Augmented Generation from trusted
+      sources like WHO and NIMH, and IBM Orchestrate to give you empathetic, evidence-based
+      support — any time you need it.
+    </p>
+  </div>
+  <div class="services-cards">
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div class="svc-title">Empathetic Listening</div>
+      <div class="svc-desc">Non-judgmental conversations that validate your feelings and make you feel heard.</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="svc-title">RAG Knowledge</div>
+      <div class="svc-desc">Evidence from WHO, NIMH &amp; CDC retrieved and cited before every response.</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="svc-title">Crisis Detection</div>
+      <div class="svc-desc">Real-time analysis across four distress levels — Low, Moderate, High, Critical.</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="svc-title">24/7 Availability</div>
+      <div class="svc-desc">Available around the clock with coping tools, breathing exercises &amp; mindfulness.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CHAT — PRIMARY FOCUS
+══════════════════════════════════════ -->
+<section class="chat-section" id="chat" aria-label="Talk to SafeMind AI">
+  <p class="chat-section-label">AI Powered Support</p>
+  <h2 class="chat-section-heading">Talk to <em>SafeMind AI</em> right now.</h2>
+
+  <!-- Quick prompt chips -->
+  <div class="quick-prompts" role="group" aria-label="Conversation starters">
+    <button class="qp-btn" onclick="sendPrompt('I am feeling anxious right now and need help calming down.')">
+      😰 I feel anxious
+    </button>
+    <button class="qp-btn" onclick="sendPrompt('I have been feeling really sad and low. I need someone to talk to.')">
+      😔 Feeling low
+    </button>
+    <button class="qp-btn" onclick="sendPrompt('I am completely burnt out from work and feeling overwhelmed.')">
+      🔥 Work burnout
+    </button>
+    <button class="qp-btn" onclick="sendPrompt('I need help improving my sleep and daily wellness routine.')">
+      🌙 Sleep & wellness
+    </button>
+    <button class="qp-btn" onclick="sendPrompt('Can you teach me a quick breathing exercise to feel calmer?')">
+      🌬 Breathing exercise
+    </button>
+  </div>
+
+  <div class="chat-shell" style="margin-top:16px;">
+    <!-- Topbar -->
+    <div class="chat-topbar">
+      <div class="ct-dots" aria-hidden="true">
+        <span class="ct-dot" style="background:#ef4444"></span>
+        <span class="ct-dot" style="background:#f59e0b"></span>
+        <span class="ct-dot" style="background:#22c55e"></span>
+      </div>
+      <span class="ct-title">SafeMind AI — IBM Orchestrate Agent</span>
+      <div class="ct-badges">
+        <span class="ct-badge">RAG</span>
+        <span class="ct-badge">IBM Granite</span>
+        <span class="ct-badge">watsonx.ai</span>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="chat-loading" id="chatLoading" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Connecting to SafeMind AI…</p>
+    </div>
+
+    <!-- Error fallback -->
+    <div class="chat-error" id="chatError" role="alert">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <h3>Chat could not load</h3>
+      <p>
+        The IBM Orchestrate agent failed to initialise.<br/>
+        Check: network access to <code>au-syd.watson-orchestrate.cloud.ibm.com</code>,
+        agent <code>f1dab297…</code> is published, and no browser extension is blocking the script.<br/><br/>
+        Open <strong>DevTools → Console</strong> for the full error.
+      </p>
+    </div>
+
+    <!-- IBM Orchestrate mounts here -->
+    <div id="wxo-chat-root"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     WELLNESS TOOLS
+══════════════════════════════════════ -->
+<section class="tools-strip" aria-label="Wellness tools">
+
+  <!-- Mood Tracker -->
+  <div class="tool-card">
+    <div class="tool-card-tag">Daily Check-in</div>
+    <div class="tool-card-title">Mood Tracker</div>
+    <div class="tool-card-body">How are you feeling today? Tap a mood to log it.</div>
+    <div class="mood-row" role="group" aria-label="Select your mood">
+      <button class="mood-btn" onclick="setMood(this,'Great')"   aria-label="Great">😄<span>Great</span></button>
+      <button class="mood-btn" onclick="setMood(this,'Good')"    aria-label="Good">🙂<span>Good</span></button>
+      <button class="mood-btn" onclick="setMood(this,'Okay')"    aria-label="Okay">😐<span>Okay</span></button>
+      <button class="mood-btn" onclick="setMood(this,'Low')"     aria-label="Low">😔<span>Low</span></button>
+      <button class="mood-btn" onclick="setMood(this,'Anxious')" aria-label="Anxious">😰<span>Anxious</span></button>
+    </div>
+  </div>
+
+  <!-- Box Breathing -->
+  <div class="tool-card">
+    <div class="tool-card-tag">Calming Exercise</div>
+    <div class="tool-card-title">Box Breathing</div>
+    <div class="tool-card-body">4-4-4-4 technique — inhale, hold, exhale, hold.</div>
+    <div class="breathe-center">
+      <div class="breathe-ball" id="bwBall" aria-live="polite">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white" opacity=".85" aria-hidden="true">
+          <path d="M12 2a10 10 0 110 20A10 10 0 0112 2z" opacity=".2"/>
+          <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <p class="breathe-lbl" id="bwLbl">4-4-4-4 Technique</p>
+      <p class="breathe-sub" id="bwSub">Press start to begin</p>
+      <button class="breathe-toggle" id="bwBtn" onclick="toggleBreathe()">Start Session</button>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div class="tool-card">
+    <div class="tool-card-tag">Reflective Writing</div>
+    <div class="tool-card-title">Daily Journal</div>
+    <div class="tool-card-body">Write freely. Entries are saved locally on your device.</div>
+    <textarea class="journal-area" id="jText" rows="4" placeholder="Write your thoughts freely… this is your safe space." aria-label="Journal entry"></textarea>
+    <button class="journal-save" onclick="saveJournal()">Save Entry ✓</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     HELPLINES
+══════════════════════════════════════ -->
+<section class="helplines" aria-label="Crisis helplines">
+  <div class="hl-header">
+    <h2 class="hl-title">Crisis <em>Helplines</em></h2>
+    <p class="hl-subtitle">Available 24/7. You are never alone.</p>
+  </div>
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-country">India</div>
+      <div class="hl-name">iCall</div>
+      <div class="hl-num">9152987821</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-country">India · 24/7</div>
+      <div class="hl-name">Vandrevala Foundation</div>
+      <div class="hl-num">1860-2662-345</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-country">USA · 24/7</div>
+      <div class="hl-name">988 Suicide &amp; Crisis Lifeline</div>
+      <div class="hl-num">988</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-country">USA / CA / UK · 24/7</div>
+      <div class="hl-name">Crisis Text Line</div>
+      <div class="hl-num">Text HOME → 741741</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DISCLAIMER
+══════════════════════════════════════ -->
+<div class="disc-banner" role="note" aria-label="Disclaimer">
+  <div class="disc-icon" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a3f00" stroke-width="2.5" stroke-linecap="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+  </div>
+  <p class="disc-text">
+    <strong>Important:</strong> SafeMind AI provides emotional support and mental health awareness only.
+    It is <strong>not</strong> a licensed mental health professional and its responses do not replace professional
+    medical advice, diagnosis, or therapy. In an emergency, please call <strong>988</strong> (USA) or your
+    local emergency services immediately.
+  </p>
+</div>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <a class="footer-logo" href="#">
+    <div class="nav-logo-icon" aria-hidden="true" style="width:26px;height:26px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2a10 10 0 000 20V2z" fill="#fff"/>
+        <circle cx="12" cy="7" r="2" fill="#111"/>
+        <circle cx="12" cy="17" r="2" fill="#fff"/>
+      </svg>
+    </div>
+    SafeMind AI
+  </a>
+  <span class="footer-copy">&copy; 2025 SafeMind AI · IBM Granite · watsonx.ai · IBM Orchestrate · RAG</span>
+  <span class="footer-made">Made with IBM Bob</span>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════
+     UI SCRIPTS
+══════════════════════════════════════ -->
+<script>
+  /* Mood tracker */
+  function setMood(btn, mood) {
+    document.querySelectorAll('.mood-btn').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    var msgs = {
+      Great:'Wonderful! Keep shining 🌟', Good:'Glad to hear that 😊',
+      Okay:"I'm here if you need me 💙", Low:"I'm right here with you 💙",
+      Anxious:"Let's breathe together 🌊"
+    };
+    showToast(msgs[mood] || 'Mood logged');
+  }
+
+  /* Box Breathing */
+  var bwActive = false, bwTimer = null, bwIdx = 0;
+  var bwPhases = ['Inhale… 4s', 'Hold… 4s', 'Exhale… 4s', 'Hold… 4s'];
+  function toggleBreathe() {
+    bwActive = !bwActive;
+    var ball = document.getElementById('bwBall');
+    var lbl  = document.getElementById('bwLbl');
+    var sub  = document.getElementById('bwSub');
+    var btn  = document.getElementById('bwBtn');
+    if (bwActive) {
+      ball.classList.add('go');
+      btn.textContent = 'Stop Session';
+      bwTick(lbl, sub);
+    } else {
+      ball.classList.remove('go');
+      btn.textContent = 'Start Session';
+      lbl.textContent = '4-4-4-4 Technique';
+      sub.textContent = 'Press start to begin';
+      clearTimeout(bwTimer); bwIdx = 0;
+    }
+  }
+  function bwTick(lbl, sub) {
+    if (!bwActive) return;
+    lbl.textContent = bwPhases[bwIdx % 4];
+    sub.textContent = 'Cycle ' + (Math.floor(bwIdx / 4) + 1);
+    bwIdx++;
+    bwTimer = setTimeout(function(){ bwTick(lbl, sub); }, 4000);
+  }
+
+  /* Journal */
+  function saveJournal() {
+    var txt = (document.getElementById('jText').value || '').trim();
+    if (!txt) { showToast('Write something first 📝'); return; }
+    try {
+      var store = JSON.parse(localStorage.getItem('sm_j') || '[]');
+      store.unshift({ ts: new Date().toISOString(), body: txt });
+      localStorage.setItem('sm_j', JSON.stringify(store.slice(0, 50)));
+    } catch(e) {}
+    document.getElementById('jText').value = '';
+    showToast('Journal entry saved ✓');
+  }
+
+  /* Play button toggle */
+  var playing = false;
+  function togglePlay() {
+    playing = !playing;
+    document.getElementById('playIcon').innerHTML = playing
+      ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      : '<polygon points="5,3 19,12 5,21"/>';
+  }
+
+  /* Quick prompts inject into IBM chat */
+  function sendPrompt(msg) {
+    var root = document.getElementById('wxo-chat-root');
+    var filled = false;
+    if (root) {
+      var inputs = root.querySelectorAll('input[type=text],textarea,[contenteditable=true]');
+      if (!inputs.length) {
+        root.querySelectorAll('*').forEach(function(el) {
+          if (el.shadowRoot) {
+            var si = el.shadowRoot.querySelectorAll('input[type=text],textarea,[contenteditable=true]');
+            if (si.length) inputs = si;
+          }
+        });
+      }
+      if (inputs.length) {
+        var inp = inputs[inputs.length - 1];
+        inp.focus();
+        try {
+          var proto = inp.tagName === 'INPUT' ? window.HTMLInputElement.prototype : window.HTMLTextAreaElement.prototype;
+          var setter = Object.getOwnPropertyDescriptor(proto, 'value');
+          if (setter && setter.set) setter.set.call(inp, msg);
+          else inp.value = msg;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+          filled = true;
+        } catch(e) { inp.value = msg; filled = true; }
+      }
+    }
+    showToast(filled ? 'Prompt ready — press Enter 💬' : 'Scroll to chat and type your question');
+    document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* Toast */
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+  }
+
+  /* Keyboard nav */
+  document.querySelectorAll('.qp-btn,.mood-btn').forEach(function(el) {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+</script>
+
+<!-- ══════════════════════════════════════
+     IBM ORCHESTRATE CHAT WIDGET
+     rootElementID = "wxo-chat-root" (unique)
+     DOMContentLoaded guard + 12s error timeout
+══════════════════════════════════════ -->
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "03372454890c4aaa8640c1ac791095ef_aa7f0cb9-b8f3-4034-803c-2c8e58b56f78",
+    hostURL:         "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID:   "wxo-chat-root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/03372454890c4aaa8640c1ac791095ef:aa7f0cb9-b8f3-4034-803c-2c8e58b56f78::",
+    chatOptions: {
+      agentId: "f1dab297-7840-4d52-9036-7bfd0a1dda1f"
+    }
+  };
+
+  function initWxo() {
+    var cfg  = window.wxOConfiguration;
+    var el   = document.getElementById(cfg.rootElementID);
+    var load = document.getElementById('chatLoading');
+    var err  = document.getElementById('chatError');
+    if (!el) { console.error('[SafeMind] mount element not found'); return; }
+    if (load) load.style.display = 'flex';
+
+    var timer = setTimeout(function() {
+      if (load) load.style.display = 'none';
+      if (err)  err.classList.add('show');
+      console.error('[SafeMind] wxoLoader timed out after 12s');
+    }, 12000);
+
+    var s = document.createElement('script');
+    s.src = cfg.hostURL + '/wxochat/wxoLoader.js?embed=true';
+    s.addEventListener('load', function() {
+      clearTimeout(timer);
+      if (load) load.style.display = 'none';
+      try { wxoLoader.init(); console.info('[SafeMind] wxoLoader.init() OK'); }
+      catch(e) { if (err) err.classList.add('show'); console.error('[SafeMind] init error:', e); }
+    });
+    s.addEventListener('error', function() {
+      clearTimeout(timer);
+      if (load) load.style.display = 'none';
+      if (err)  err.classList.add('show');
+      console.error('[SafeMind] Failed to load wxoLoader.js from:', s.src);
+    });
+    document.head.appendChild(s);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWxo);
+  } else {
+    initWxo();
+  }
+</script>
+
+</body>
+</html>
